@@ -1,0 +1,81 @@
+<div class="content-card">
+
+  <!-- Cabeçalho: título + busca + botão novo -->
+  <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px; flex-wrap: wrap;">
+    <h2 style="margin: 0; flex: 0 0 auto;">Benefícios</h2>
+
+    <mat-form-field appearance="outline" style="flex: 1; min-width: 200px; margin: 0;">
+      <mat-label>Buscar por nome</mat-label>
+      <input matInput [formControl]="searchControl" placeholder="Ex: Vale Refeição">
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" (click)="novo()" style="flex: 0 0 auto;">
+      <mat-icon>add</mat-icon> Novo
+    </button>
+  </div>
+
+  <!-- Spinner local enquanto carrega -->
+  <app-loading-spinner *ngIf="isLoading"></app-loading-spinner>
+
+  <!-- Tabela -->
+  <mat-table [dataSource]="dataSource" *ngIf="!isLoading">
+
+    <ng-container matColumnDef="nome">
+      <mat-header-cell *matHeaderCellDef>Nome</mat-header-cell>
+      <mat-cell *matCellDef="let b">{{ b.nome }}</mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="descricao">
+      <mat-header-cell *matHeaderCellDef>Descrição</mat-header-cell>
+      <mat-cell *matCellDef="let b">{{ b.descricao || '—' }}</mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="valor">
+      <mat-header-cell *matHeaderCellDef>Valor</mat-header-cell>
+      <mat-cell *matCellDef="let b">{{ b.valor | currencyBr }}</mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="ativo">
+      <mat-header-cell *matHeaderCellDef>Status</mat-header-cell>
+      <mat-cell *matCellDef="let b">
+        <span [class]="b.ativo ? 'chip-active' : 'chip-inactive'"
+              style="padding: 3px 10px; border-radius: 12px; font-size: 12px;">
+          {{ b.ativo ? 'Ativo' : 'Inativo' }}
+        </span>
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="acoes">
+      <mat-header-cell *matHeaderCellDef style="justify-content: flex-end;">Ações</mat-header-cell>
+      <mat-cell *matCellDef="let b" class="actions-cell">
+        <button mat-icon-button color="primary" matTooltip="Editar" (click)="editar(b)">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" matTooltip="Excluir" (click)="excluir(b)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </mat-cell>
+    </ng-container>
+
+    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+    <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+
+    <!-- Estado vazio -->
+    <tr class="mat-row" *matNoDataRow>
+      <td class="mat-cell" [attr.colspan]="displayedColumns.length"
+          style="text-align: center; padding: 32px; color: #888;">
+        Nenhum benefício encontrado.
+      </td>
+    </tr>
+  </mat-table>
+
+  <!-- Paginação -->
+  <mat-paginator
+    [length]="totalElements"
+    [pageSize]="pageSize"
+    [pageSizeOptions]="[5, 10, 25]"
+    (page)="onPageChange($event)"
+    showFirstLastButtons>
+  </mat-paginator>
+</div>

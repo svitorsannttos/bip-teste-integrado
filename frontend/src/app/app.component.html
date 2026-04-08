@@ -1,0 +1,22 @@
+<!-- Toolbar de navegação global -->
+<mat-toolbar color="primary">
+  <mat-icon>account_balance_wallet</mat-icon>
+  <span style="margin-left: 8px; font-weight: 500;">Gestão de Benefícios</span>
+  <span class="spacer" style="flex: 1"></span>
+  <a mat-button routerLink="/beneficios" routerLinkActive="active-link">
+    <mat-icon>list</mat-icon> Benefícios
+  </a>
+  <a mat-button routerLink="/beneficios/transferencia" routerLinkActive="active-link">
+    <mat-icon>swap_horiz</mat-icon> Transferência
+  </a>
+</mat-toolbar>
+
+<!-- Spinner global de carregamento -->
+<div class="loading-overlay" *ngIf="isLoading$ | async">
+  <mat-progress-spinner mode="indeterminate" diameter="48"></mat-progress-spinner>
+</div>
+
+<!-- Conteúdo da rota ativa -->
+<main class="page-container">
+  <router-outlet></router-outlet>
+</main>

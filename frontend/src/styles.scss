@@ -1,0 +1,63 @@
+/* Fonte padrão do Material Design */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background-color: #f5f5f5;
+}
+
+/* Espaçamento padrão para conteúdo de página */
+.page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+/* Alinhamento de botões de ação em formulários */
+.form-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+/* Card de página com sombra sutil */
+.content-card {
+  border-radius: 8px;
+  padding: 24px;
+  background: white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .12);
+}
+
+/* Tabela ocupa a largura disponível */
+mat-table, table {
+  width: 100%;
+}
+
+/* Célula de ações alinhada à direita */
+.actions-cell {
+  display: flex;
+  gap: 4px;
+  justify-content: flex-end;
+}
+
+/* Chip de status ativo/inativo */
+.chip-active   { background-color: #e8f5e9; color: #2e7d32; }
+.chip-inactive { background-color: #ffebee; color: #c62828; }
+
+/* Spinner de carregamento centrado */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, .6);
+  z-index: 1000;
+}
+
+/* Espaçamento entre campos em formulários */
+mat-form-field {
+  width: 100%;
+  margin-bottom: 8px;
+}
